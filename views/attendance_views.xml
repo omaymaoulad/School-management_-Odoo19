@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_attendance" model="ir.actions.act_window">
+        <field name="name">Absences</field>
+        <field name="res_model">school.attendance</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="context">{'search_default_absent': 1}</field>
+    </record>
+    <record id="view_attendance_list" model="ir.ui.view">
+        <field name="name">view_attendance_list</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="date"/>
+                <field name="student_id"/>
+                <field name="module_id"/>
+                <field name="class_id"/>
+                <field name="status" widget="badge"/>
+                <field name="justification_state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_attendance_form" model="ir.ui.view">
+        <field name="name">view_attendance_form</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_justify" type="object" string="Justifier" groups="school_management.group_school_student" invisible="status != 'absent' or justification_state not in ('none', 'refused')" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="session_id"/>
+                        <field name="module_id"/>
+                        <field name="date"/>
+                        <field name="status"/>
+                        <field name="justification_state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_search" model="ir.ui.view">
+        <field name="name">view_attendance_search</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="module_id"/>
+                <field name="class_id"/>
+                <filter name="absent" string="Absences" domain="[('status', '=', 'absent')]"/>
+                <filter name="period" string="Période" date="date"/>
+                <group>
+                    <filter name="by_student" string="Étudiant" context="{'group_by': 'student_id'}"/>
+                    <filter name="by_module" string="Module" context="{'group_by': 'module_id'}"/>
+                    <filter name="by_class" string="Classe" context="{'group_by': 'class_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_attendance_pivot" model="ir.ui.view">
+        <field name="name">view_attendance_pivot</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="class_id" type="row"/>
+                <field name="module_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_attendance_graph" model="ir.ui.view">
+        <field name="name">view_attendance_graph</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="module_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_alert_list" model="ir.ui.view">
+        <field name="name">view_alert_list</field>
+        <field name="model">school.absence.alert</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="student_id"/>
+                <field name="module_id"/>
+                <field name="year_id"/>
+                <field name="absence_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_alert" model="ir.actions.act_window">
+        <field name="name">Alertes</field>
+        <field name="res_model">school.absence.alert</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

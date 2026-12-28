@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_settings" model="ir.actions.act_window">
+        <field name="name">Paramètres</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'school_management'}</field>
+    </record>
+    <record id="view_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.school</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="École" name="school_management">
+                    <block title="Absences">
+                        <setting string="Seuil d'alerte" help="Une alerte est créée quand ce nombre est dépassé.">
+                            <field name="school_absence_threshold"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record> 
+</odoo>

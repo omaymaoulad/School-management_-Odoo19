@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_teacher" model="ir.actions.act_window">
+        <field name="name">Enseignants</field>
+        <field name="res_model">school.teacher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_teacher_list" model="ir.ui.view">
+        <field name="name">view_teacher_list</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="specialty"/>
+                <field name="department_id"/>
+                <field name="user_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_teacher_form" model="ir.ui.view">
+        <field name="name">view_teacher_form</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_user" type="object" string="Créer le compte" groups="school_management.group_school_admin" invisible="user_id" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="specialty"/>
+                        <field name="department_id"/>
+                        <field name="user_id" groups="school_management.group_school_admin"/>
+                    </group>
+                    <notebook>
+                        <page string="Affectations">
+                            <field name="assignment_ids">
+                                <list editable="bottom">
+                                    <field name="year_id"/>
+                                    <field name="module_id"/>
+                                    <field name="class_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+     <record id="action_assignment" model="ir.actions.act_window">
+        <field name="name">Affectations</field>
+        <field name="res_model">school.teaching.assignment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_assignment_list" model="ir.ui.view">
+        <field name="name">view_assignment_list</field>
+        <field name="model">school.teaching.assignment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="year_id"/>
+                <field name="teacher_id"/>
+                <field name="module_id"/>
+                <field name="class_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_assignment_form" model="ir.ui.view">
+        <field name="name">view_assignment_form</field>
+        <field name="model">school.teaching.assignment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="year_id"/>
+                        <field name="teacher_id"/>
+                        <field name="module_id"/>
+                        <field name="class_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

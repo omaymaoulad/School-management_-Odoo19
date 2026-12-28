@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_school_root" name="École" groups="school_management.group_school_admin,school_management.group_school_secretary,school_management.group_school_teacher,school_management.group_school_student" sequence="10"/>
+
+    <menuitem id="menu_dashboard_admin" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_admin" groups="school_management.group_school_admin" sequence="1"/>
+
+    <menuitem id="menu_dashboard_teacher" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_teacher" groups="school_management.group_school_teacher" sequence="1"/>
+
+    <menuitem id="menu_dashboard_student" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_student" groups="school_management.group_school_student" sequence="1"/>
+
+    <menuitem id="menu_dashboard_secretary" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_secretary" groups="school_management.group_school_secretary" sequence="1"/>
+
+    <menuitem id="menu_people" name="Personnes" parent="menu_school_root" sequence="10"/>
+
+    <menuitem id="menu_students" name="Étudiants" parent="menu_people" action="action_student" groups="school_management.group_school_admin,school_management.group_school_secretary,school_management.group_school_teacher" sequence="10"/>
+
+    <menuitem id="menu_profile" name="Mon profil" parent="menu_people" action="action_student" groups="school_management.group_school_student" sequence="10"/>
+
+    <menuitem id="menu_teachers" name="Enseignants" parent="menu_people" action="action_teacher" groups="school_management.group_school_admin,school_management.group_school_secretary,school_management.group_school_teacher" sequence="20"/>
+
+    <menuitem id="menu_enrollments" name="Inscriptions" parent="menu_people" action="action_enrollment" groups="school_management.group_school_admin,school_management.group_school_secretary,school_management.group_school_student" sequence="30"/>
+
+    <menuitem id="menu_pedagogy" name="Pédagogie" parent="menu_school_root" sequence="20"/>
+
+    <menuitem id="menu_sessions" name="Emploi du temps" parent="menu_pedagogy" action="action_session" sequence="10"/>
+
+    <menuitem id="menu_generate" name="Générer des séances" parent="menu_pedagogy" action="action_generate_sessions" groups="school_management.group_school_admin" sequence="15"/>
+
+    <menuitem id="menu_assignments" name="Modules et affectations" parent="menu_pedagogy" action="action_assignment" sequence="20"/>
+
+    <menuitem id="menu_attendance" name="Absences" parent="menu_pedagogy" action="action_attendance" sequence="30"/>
+
+    <menuitem id="menu_alerts" name="Alertes" parent="menu_pedagogy" action="action_alert" sequence="40"/>
+
+    <menuitem id="menu_justifications" name="Justifications" parent="menu_pedagogy" action="action_justification" sequence="50"/>
+
+    <menuitem id="menu_exams_root" name="Examens et notes" parent="menu_school_root" sequence="30"/>
+
+    <menuitem id="menu_exams" name="Examens" parent="menu_exams_root" action="action_exam" sequence="10"/>
+
+    <menuitem id="menu_periods" name="Périodes" parent="menu_exams_root" action="action_period" groups="school_management.group_school_admin" sequence="20"/>
+
+    <menuitem id="menu_grades" name="Notes" parent="menu_exams_root" action="action_grade" sequence="30"/>
+
+    <menuitem id="menu_results" name="Résultats" parent="menu_exams_root" action="action_result" sequence="40"/>
+
+    <menuitem id="menu_notifications" name="Notifications" parent="menu_school_root" action="action_notification" sequence="40"/>
+
+    <menuitem id="menu_config" name="Configuration" parent="menu_school_root" groups="school_management.group_school_admin" sequence="90"/>
+
+    <menuitem id="menu_year" name="Années universitaires" parent="menu_config" action="action_year" sequence="10"/>
+
+    <menuitem id="menu_department" name="Départements" parent="menu_config" action="action_department" sequence="20"/>
+
+    <menuitem id="menu_program" name="Filières" parent="menu_config" action="action_program" sequence="30"/>
+
+    <menuitem id="menu_level" name="Niveaux" parent="menu_config" action="action_level" sequence="40"/>
+
+    <menuitem id="menu_class" name="Classes" parent="menu_config" action="action_class" sequence="50"/>
+
+    <menuitem id="menu_module" name="Modules" parent="menu_config" action="action_module" sequence="60"/>
+
+    <menuitem id="menu_settings" name="Seuil d'absences" parent="menu_config" action="action_settings" groups="base.group_system" sequence="90"/>
+</odoo>

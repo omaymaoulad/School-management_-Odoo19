@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_period" model="ir.actions.act_window">
+        <field name="name">Périodes d'examens</field>
+        <field name="res_model">school.exam.period</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_period_list" model="ir.ui.view">
+        <field name="name">view_period_list</field>
+        <field name="model">school.exam.period</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="year_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_exam" model="ir.actions.act_window">
+        <field name="name">Examens</field>
+        <field name="res_model">school.exam</field>
+        <field name="view_mode">list,calendar,form</field>
+    </record>
+    <record id="view_exam_list" model="ir.ui.view">
+        <field name="name">view_exam_list</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="start_hour" widget="float_time"/>
+                <field name="name"/>
+                <field name="class_id"/>
+                <field name="teacher_id"/>
+                <field name="room"/>
+                <field name="schedule_state" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_exam_form" model="ir.ui.view">
+        <field name="name">view_exam_form</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- Programmation : l'enseignant soumet, l'admin valide ou refuse -->
+                    <button name="action_schedule_submit" type="object" string="Soumettre la programmation" groups="school_management.group_school_teacher" invisible="schedule_state not in ('draft', 'refused')" class="btn-primary"/>
+                    <button name="action_schedule_approve" type="object" string="Valider la programmation" groups="school_management.group_school_admin" invisible="schedule_state != 'submitted'" class="btn-success"/>
+                    <button name="action_schedule_refuse" type="object" string="Refuser la programmation" groups="school_management.group_school_admin" invisible="schedule_state not in ('submitted', 'approved') or state != 'draft'"/>
+                    <!-- Notes : l'enseignant seul -->
+                    <button name="action_load_students" type="object" string="Charger les étudiants" groups="school_management.group_school_teacher" invisible="schedule_state != 'approved' or state != 'draft'"/>
+                    <button name="action_publish" type="object" string="Publier les notes" groups="school_management.group_school_teacher" invisible="schedule_state != 'approved' or state != 'draft'" class="btn-primary"/>
+                    <button name="action_reset" type="object" string="Corriger les notes" groups="school_management.group_school_teacher" invisible="state != 'published'"/>
+                    <field name="schedule_state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not conflict_info">
+                        <strong>Conflits détectés :</strong>
+                        <field name="conflict_info"/>
+                    </div>
+                    <group>
+                        <field name="name" readonly="schedule_state in ('submitted', 'approved')"/>
+                        <field name="assignment_id" readonly="schedule_state in ('submitted', 'approved')" options="{'no_create': True}"/>
+                        <field name="module_id"/>
+                        <field name="assessment_id" readonly="schedule_state in ('submitted', 'approved')" options="{'no_create': True}"/>
+                        <field name="period_id" readonly="schedule_state in ('submitted', 'approved')" options="{'no_create': True}"/>
+                        <field name="date" readonly="schedule_state in ('submitted', 'approved')"/>
+                        <field name="start_hour" readonly="schedule_state in ('submitted', 'approved')" widget="float_time"/>
+                        <field name="duration" readonly="schedule_state in ('submitted', 'approved')" widget="float_time"/>
+                        <field name="room" readonly="schedule_state in ('submitted', 'approved')"/>
+                        <field name="teacher_id"/>
+                        <field name="state" widget="badge"/>
+                        <field name="refusal_reason" readonly="schedule_state not in ('submitted', 'approved')" invisible="schedule_state == 'draft'"/>
+                        <field name="decided_by"/>
+                        <field name="decision_date"/>
+                    </group>
+                    <notebook>
+                        <page string="Notes" groups="school_management.group_school_admin,school_management.group_school_teacher,school_management.group_school_secretary">
+                            <field name="grade_ids" readonly="schedule_state != 'approved' or state != 'draft'">
+                                <list editable="bottom" create="0">
+                                    <field name="student_id" readonly="1" force_save="1"/>
+                                    <field name="score"/>
+                                    <field name="is_graded"/>
+                                    <field name="comment"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_exam_search" model="ir.ui.view">
+        <field name="name">view_exam_search</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="class_id"/>
+                <filter name="to_approve" string="Programmation à valider" domain="[('schedule_state', '=', 'submitted')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_exam_calendar" model="ir.ui.view">
+        <field name="name">view_exam_calendar</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date" color="module_id" mode="month">
+                <field name="name"/>
+                <field name="class_id"/>
+                <field name="room"/>
+                <field name="schedule_state"/>
+            </calendar>
+        </field>
+    </record>
+</odoo>

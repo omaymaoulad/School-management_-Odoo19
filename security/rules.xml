@@ -60,7 +60,7 @@
         <field name="name">student exam</field>
         <field name="model_id" ref="model_school_exam"/>
         <field name="groups" eval="[(4, ref('group_school_student'))]"/>
-        <field name="domain_force">[('class_id.student_ids.user_id', '=', user.id)]</field>
+        <field name="domain_force">[('class_id.student_ids.user_id', '=', user.id), ('schedule_state', '=', 'approved')]</field>
     </record>
 
     <record id="rule_student_assignment" model="ir.rule">

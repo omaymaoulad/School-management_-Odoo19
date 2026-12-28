@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_check_absences" model="ir.cron">
+        <field name="name">École : vérifier les absences</field>
+        <field name="model_id" ref="model_school_absence_alert"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_absences()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="cron_exam_reminder" model="ir.cron">
+        <field name="name">École : rappel des examens</field>
+        <field name="model_id" ref="model_school_exam"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_exam_reminder()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

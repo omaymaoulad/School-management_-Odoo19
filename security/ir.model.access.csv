@@ -62,11 +62,11 @@ access_exam_period_admin,exam_period.admin,model_school_exam_period,group_school
 access_exam_period_teacher,exam_period.teacher,model_school_exam_period,group_school_teacher,1,0,0,0
 access_exam_period_student,exam_period.student,model_school_exam_period,group_school_student,1,0,0,0
 access_exam_period_secretary,exam_period.secretary,model_school_exam_period,group_school_secretary,1,0,0,0
-access_exam_admin,exam.admin,model_school_exam,group_school_admin,1,1,1,1
+access_exam_admin,exam.admin,model_school_exam,group_school_admin,1,1,0,1
 access_exam_teacher,exam.teacher,model_school_exam,group_school_teacher,1,1,1,0
 access_exam_student,exam.student,model_school_exam,group_school_student,1,0,0,0
 access_exam_secretary,exam.secretary,model_school_exam,group_school_secretary,1,0,0,0
-access_grade_admin,grade.admin,model_school_grade,group_school_admin,1,1,1,1
+access_grade_admin,grade.admin,model_school_grade,group_school_admin,1,0,0,0
 access_grade_teacher,grade.teacher,model_school_grade,group_school_teacher,1,1,1,0
 access_grade_student,grade.student,model_school_grade,group_school_student,1,0,0,0
 access_grade_secretary,grade.secretary,model_school_grade,group_school_secretary,1,0,0,0

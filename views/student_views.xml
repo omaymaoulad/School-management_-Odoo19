@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_student" model="ir.actions.act_window">
+        <field name="name">Étudiants</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_student_list" model="ir.ui.view">
+        <field name="name">view_student_list</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="matricule"/>
+                <field name="name"/>
+                <field name="class_id"/>
+                <field name="email"/>
+                <field name="file_complete"/>
+                <field name="absence_total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_student_form" model="ir.ui.view">
+        <field name="name">view_student_form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_user" type="object" string="Créer le compte" groups="school_management.group_school_admin" invisible="user_id" class="btn-primary"/>
+                    <button name="action_check_file" type="object" string="Dossier contrôlé" groups="school_management.group_school_admin,school_management.group_school_secretary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="matricule"/>
+                        <field name="name"/>
+                        <field name="email"/>
+                        <field name="class_id"/>
+                        <field name="user_id" groups="school_management.group_school_admin"/>
+                        <field name="phone"/>
+                        <field name="national_id"/>
+                        <field name="birth_date"/>
+                        <field name="address"/>
+                    </group>
+                    <group string="Dossier administratif" groups="school_management.group_school_admin,school_management.group_school_secretary,school_management.group_school_student">
+                        <field name="has_id_copy"/>
+                        <field name="has_diploma"/>
+                        <field name="has_photo"/>
+                        <field name="file_complete"/>
+                        <field name="file_checked_by"/>
+                    </group>
+                    <group string="Absences">
+                        <field name="absence_total"/>
+                        <field name="absence_justified"/>
+                        <field name="absence_unjustified"/>
+                        <field name="absence_rate"/>
+                    </group>
+                    <notebook>
+                        <page string="Historique des inscriptions" groups="school_management.group_school_admin,school_management.group_school_secretary,school_management.group_school_student">
+                            <field name="enrollment_ids" readonly="1">
+                                <list>
+                                    <field name="year_id"/>
+                                    <field name="program_id"/>
+                                    <field name="level_id"/>
+                                    <field name="class_id"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_student_search" model="ir.ui.view">
+        <field name="name">view_student_search</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="matricule"/>
+                <field name="class_id"/>
+                <filter name="incomplete" string="Dossier incomplet" domain="[('file_complete', '=', False)]"/>
+                <group>
+                    <filter name="by_class" string="Classe" context="{'group_by': 'class_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>  
+</odoo>

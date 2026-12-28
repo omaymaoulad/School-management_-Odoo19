@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_grade" model="ir.actions.act_window">
+        <field name="name">Notes</field>
+        <field name="res_model">school.grade</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_grade_list" model="ir.ui.view">
+        <field name="name">view_grade_list</field>
+        <field name="model">school.grade</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="student_id"/>
+                <field name="module_id"/>
+                <field name="exam_id"/>
+                <field name="score"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_result" model="ir.actions.act_window">
+        <field name="name">Résultats (moyennes)</field>
+        <field name="res_model">school.result</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+    <record id="view_result_list" model="ir.ui.view">
+        <field name="name">view_result_list</field>
+        <field name="model">school.result</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="year_id"/>
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="module_id"/>
+                <field name="average"/>
+                <field name="is_complete"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_result_pivot" model="ir.ui.view">
+        <field name="name">view_result_pivot</field>
+        <field name="model">school.result</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="class_id" type="row"/>
+                <field name="module_id" type="col"/>
+                <field name="average" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_result_graph" model="ir.ui.view">
+        <field name="name">view_result_graph</field>
+        <field name="model">school.result</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="module_id"/>
+                <field name="average" type="measure"/>
+            </graph>
+        </field>
+    </record>  
+</odoo>

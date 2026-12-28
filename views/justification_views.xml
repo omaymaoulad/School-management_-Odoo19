@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_justification" model="ir.actions.act_window">
+        <field name="name">Justifications</field>
+        <field name="res_model">school.justification</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_justification_list" model="ir.ui.view">
+        <field name="name">view_justification_list</field>
+        <field name="model">school.justification</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="module_id"/>
+                <field name="create_date"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_justification_form" model="ir.ui.view">
+        <field name="name">view_justification_form</field>
+        <field name="model">school.justification</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Soumettre" groups="school_management.group_school_admin,school_management.group_school_student" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_accept" type="object" string="Accepter" groups="school_management.group_school_admin,school_management.group_school_secretary" invisible="state != 'submitted'" class="btn-success"/>
+                    <button name="action_refuse" type="object" string="Refuser" groups="school_management.group_school_admin,school_management.group_school_secretary" invisible="state != 'submitted'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,accepted"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="attendance_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                        <field name="student_id"/>
+                        <field name="module_id"/>
+                        <field name="reason" readonly="state != 'draft'"/>
+                        <field name="document" filename="document_name" readonly="state != 'draft'"/>
+                        <field name="document_name" invisible="1"/>
+                        <field name="decision_note" readonly="state != 'submitted'" groups="school_management.group_school_admin,school_management.group_school_secretary"/>
+                        <field name="decided_by"/>
+                        <field name="decision_date"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+</odoo>

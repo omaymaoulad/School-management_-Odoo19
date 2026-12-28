@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dashboard_admin" model="ir.ui.view">
+        <field name="name">view_dashboard_admin</field>
+        <field name="model">school.dashboard</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <h1>Gestion globale</h1>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-graduation-cap" context="{'card': 'students'}">
+                            <field name="students" widget="statinfo" string="Étudiants"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-users" context="{'card': 'teachers'}">
+                            <field name="teachers" widget="statinfo" string="Enseignants"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-pencil" context="{'card': 'exams'}">
+                            <field name="exams" widget="statinfo" string="Examens à venir"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-warning" context="{'card': 'alerts'}">
+                            <field name="alerts" widget="statinfo" string="Alertes d'absence"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-id-card" context="{'card': 'enrollments'}">
+                            <field name="enrollments" widget="statinfo" string="Inscriptions à valider"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-bell" context="{'card': 'notifications'}">
+                            <field name="notifications" widget="statinfo" string="Notifications"/>
+                        </button>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dashboard_teacher" model="ir.ui.view">
+        <field name="name">view_dashboard_teacher</field>
+        <field name="model">school.dashboard</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <h1>Espace enseignant</h1>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-book" context="{'card': 'assignments'}">
+                            <field name="assignments" widget="statinfo" string="Mes modules et classes"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-calendar" context="{'card': 'sessions'}">
+                            <field name="sessions" widget="statinfo" string="Prochaines séances"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-users" context="{'card': 'students'}">
+                            <field name="students" widget="statinfo" string="Mes étudiants"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-user-times" context="{'card': 'absences'}">
+                            <field name="absences" widget="statinfo" string="Absences saisies"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-pencil" context="{'card': 'exams'}">
+                            <field name="exams" widget="statinfo" string="Examens à venir"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-warning" context="{'card': 'alerts'}">
+                            <field name="alerts" widget="statinfo" string="Étudiants à suivre"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-bell" context="{'card': 'notifications'}">
+                            <field name="notifications" widget="statinfo" string="Notifications"/>
+                        </button>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dashboard_student" model="ir.ui.view">
+        <field name="name">view_dashboard_student</field>
+        <field name="model">school.dashboard</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <h1>Mon espace étudiant</h1>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-user" context="{'card': 'students'}">
+                            <field name="students" widget="statinfo" string="Mes informations"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-calendar" context="{'card': 'sessions'}">
+                            <field name="sessions" widget="statinfo" string="Mes séances"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-book" context="{'card': 'assignments'}">
+                            <field name="assignments" widget="statinfo" string="Mes modules"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-bar-chart" context="{'card': 'results'}">
+                            <field name="results" widget="statinfo" string="Mes résultats"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-user-times" context="{'card': 'absences'}">
+                            <field name="absences" widget="statinfo" string="Mes absences"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-clock-o" context="{'card': 'justifications'}">
+                            <field name="justifications" widget="statinfo" string="Justifications en attente"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-warning" context="{'card': 'alerts'}">
+                            <field name="alerts" widget="statinfo" string="Mes alertes"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-bell" context="{'card': 'notifications'}">
+                            <field name="notifications" widget="statinfo" string="Notifications"/>
+                        </button>
+                    </div>
+                    <group class="mt-4">
+                        <field name="absence_rate"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dashboard_secretary" model="ir.ui.view">
+        <field name="name">view_dashboard_secretary</field>
+        <field name="model">school.dashboard</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <h1>Suivi administratif</h1>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-id-card" context="{'card': 'enrollments'}">
+                            <field name="enrollments" widget="statinfo" string="Inscriptions à contrôler"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-folder-open" context="{'card': 'incomplete'}">
+                            <field name="incomplete" widget="statinfo" string="Dossiers incomplets"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-file-text" context="{'card': 'justifications'}">
+                            <field name="justifications" widget="statinfo" string="Justifications à traiter"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-warning" context="{'card': 'alerts'}">
+                            <field name="alerts" widget="statinfo" string="Absences excessives"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-pencil" context="{'card': 'exams'}">
+                            <field name="exams" widget="statinfo" string="Examens programmés"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-hourglass" context="{'card': 'results_pending'}">
+                            <field name="results_pending" widget="statinfo" string="Résultats non publiés"/>
+                        </button>
+                        <button name="action_open_card" type="object" class="oe_stat_button border rounded p-3" icon="fa-bell" context="{'card': 'notifications'}">
+                            <field name="notifications" widget="statinfo" string="Notifications"/>
+                        </button>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dashboard_admin" model="ir.actions.act_window">
+        <field name="name">Tableau de bord</field>
+        <field name="res_model">school.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_dashboard_admin"/>
+        <field name="target">main</field>
+    </record>
+
+    <record id="action_dashboard_teacher" model="ir.actions.act_window">
+        <field name="name">Tableau de bord</field>
+        <field name="res_model">school.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_dashboard_teacher"/>
+        <field name="target">main</field>
+    </record>
+
+    <record id="action_dashboard_student" model="ir.actions.act_window">
+        <field name="name">Tableau de bord</field>
+        <field name="res_model">school.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_dashboard_student"/>
+        <field name="target">main</field>
+    </record>
+
+    <record id="action_dashboard_secretary" model="ir.actions.act_window">
+        <field name="name">Tableau de bord</field>
+        <field name="res_model">school.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_dashboard_secretary"/>
+        <field name="target">main</field>
+    </record>
+</odoo>
