@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_dashboard_admin_owl" model="ir.actions.client">
+        <field name="name">Dashboard Administration</field>
+        <field name="tag">school_management.admin_dashboard</field>
+    </record>
+
+    <record id="action_dashboard_teacher_owl" model="ir.actions.client">
+        <field name="name">Dashboard Enseignant</field>
+        <field name="tag">school_management.teacher_dashboard</field>
+    </record>
+
+    <record id="action_dashboard_student_owl" model="ir.actions.client">
+        <field name="name">Dashboard Étudiant</field>
+        <field name="tag">school_management.student_dashboard</field>
+    </record>
+
+    <record id="action_dashboard_secretary_owl" model="ir.actions.client">
+        <field name="name">Dashboard Secrétaire général</field>
+        <field name="tag">school_management.secretary_dashboard</field>
+    </record>
+
+</odoo>

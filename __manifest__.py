@@ -25,9 +25,16 @@
         'views/notification_views.xml',
         'views/settings_views.xml',
         'views/dashboard_views.xml',
+        'views/dashboard_actions.xml',
         'views/menu_views.xml',
     ],
     'application': True,
     'installable' : True,
-
+    'assets': {
+    'web.assets_backend': [
+        'school_management/static/src/js/school_dashboard.js',
+        'school_management/static/src/xml/school_dashboard.xml',
+        'school_management/static/src/scss/school_dashboard.scss',
+        ],
+    },
 }

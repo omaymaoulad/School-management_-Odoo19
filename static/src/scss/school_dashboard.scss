@@ -1,0 +1,59 @@
+.o_school_dashboard {
+    min-height: 100%;
+    background: var(--panel-bg, #f7f8fa);
+
+    .o_school_dashboard_kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+    }
+
+    .o_school_kpi_card,
+    .o_school_chart_card {
+        background: var(--bs-white, #fff);
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 1.25rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .o_school_kpi_label {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .o_school_kpi_value {
+        color: #202938;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .o_school_dashboard_grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1rem;
+    }
+
+    .o_school_chart_card h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .o_school_chart_canvas {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .o_school_dashboard {
+        padding: 1rem !important;
+
+        .o_school_dashboard_grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

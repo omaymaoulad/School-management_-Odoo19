@@ -2,13 +2,13 @@
 <odoo>
     <menuitem id="menu_school_root" name="École" groups="school_management.group_school_admin,school_management.group_school_secretary,school_management.group_school_teacher,school_management.group_school_student" sequence="10"/>
 
-    <menuitem id="menu_dashboard_admin" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_admin" groups="school_management.group_school_admin" sequence="1"/>
+    <menuitem id="menu_dashboard_admin" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_admin_owl" groups="school_management.group_school_admin" sequence="1"/>
 
-    <menuitem id="menu_dashboard_teacher" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_teacher" groups="school_management.group_school_teacher" sequence="1"/>
+    <menuitem id="menu_dashboard_teacher" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_teacher_owl" groups="school_management.group_school_teacher" sequence="1"/>
 
-    <menuitem id="menu_dashboard_student" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_student" groups="school_management.group_school_student" sequence="1"/>
+    <menuitem id="menu_dashboard_student" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_student_owl" groups="school_management.group_school_student" sequence="1"/>
 
-    <menuitem id="menu_dashboard_secretary" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_secretary" groups="school_management.group_school_secretary" sequence="1"/>
+    <menuitem id="menu_dashboard_secretary" name="Tableau de bord" parent="menu_school_root" action="action_dashboard_secretary_owl" groups="school_management.group_school_secretary" sequence="1"/>
 
     <menuitem id="menu_people" name="Personnes" parent="menu_school_root" sequence="10"/>
 
