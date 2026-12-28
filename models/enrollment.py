@@ -27,6 +27,12 @@ class SchoolEnrollment(models.Model):
         ('validated', 'Validée'),
         ('refused', 'Refusée'),
     ], 'Statut', default='pending', required=True, tracking=True, copy=False)
+    enrollment_count = fields.Integer(
+        string="Nombre d'inscriptions",
+        default=1,
+        readonly=True,
+        aggregator="sum"
+    )
 
     @api.depends('program_id', 'level_id')
     def _compute_modules(self):

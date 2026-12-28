@@ -16,6 +16,12 @@ class SchoolAttendance(models.Model):
     status = fields.Selection([('present', 'Présent'), ('absent', 'Absent'), ('late', 'En retard')],
                               'Présence', default='present', required=True)
     justification_ids = fields.One2many('school.justification', 'attendance_id', 'Justifications')
+    attendance_count = fields.Integer(
+        string="Nombre de présences",
+        default=1,
+        readonly=True,
+        aggregator="sum"
+    )
     justification_state = fields.Selection([
         ('none', 'Non justifiée'),
         ('pending', 'En cours'),
