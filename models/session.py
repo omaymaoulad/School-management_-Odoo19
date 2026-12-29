@@ -25,7 +25,7 @@ class SchoolSession(models.Model):
     def _compute_display_name(self):
         for rec in self:
             rec.display_name = '%s - %s' % (rec.module_id.name, rec.date)
-            
+
     @api.constrains('date')
     def _check_session_date(self):
         today = fields.Date.context_today(self)
@@ -54,16 +54,38 @@ class SchoolSession(models.Model):
                     "Conflit d'horaire (enseignant, classe ou salle) avec : %s" % others.display_name)
 
     def write(self, vals):
+        if not self.env.su:
+            if 'state' in vals:
+                raise AccessError(
+                    "Utilisez les boutons du workflow pour modifier le statut."
+                )
+
+            if not self.env.user.has_group(
+                'school_management.group_school_admin'
+            ):
+                if 'assignment_id' in vals:
+                    raise AccessError(
+                        "Seule l'administration peut modifier l'affectation."
+                    )
+
         changed = {'date', 'start_hour', 'end_hour', 'room'} & set(vals)
+
         result = super().write(vals)
+
         if changed:
             for rec in self:
-                users = rec.class_id.sudo().student_ids.user_id | rec.teacher_id.sudo().user_id
+                users = (
+                    rec.class_id.sudo().student_ids.user_id
+                    | rec.teacher_id.sudo().user_id
+                )
                 self.env['school.notification']._notify(
-                    users, 'Emploi du temps modifié',
-                    '%s : salle %s' % (rec.display_name, rec.room), 'timetable')
-        return result
+                    users,
+                    'Emploi du temps modifié',
+                    '%s : salle %s' % (rec.display_name, rec.room),
+                    'timetable'
+                )
 
+        return result
     def _check_owner(self):
         self.check_access('read')
         if self.env.su or self.env.user.has_group('school_management.group_school_admin'):

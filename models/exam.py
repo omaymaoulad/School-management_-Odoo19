@@ -56,7 +56,7 @@ class SchoolExam(models.Model):
     date = fields.Date('Date', required=True)
     start_hour = fields.Float('Heure', default=9.0)
     duration = fields.Float('Durée (h)', default=2.0)
-    room = fields.Char('Salle')
+    room = fields.Char('Salle', required=True)
     # En minutes pour comparer les horaires sans erreur d'arrondi
     start_minute = fields.Integer(compute='_compute_minutes', store=True)
     end_minute = fields.Integer(compute='_compute_minutes', store=True)
@@ -105,6 +105,43 @@ class SchoolExam(models.Model):
             if not rec.period_id.date_start <= rec.date <= rec.period_id.date_end:
                 raise ValidationError("La date doit être dans la période d'examens.")
 
+    @api.constrains('date', 'start_hour', 'duration', 'room')
+    def _check_room_conflict(self):
+        for rec in self:
+            # Vérifier les horaires
+            if not 0 <= rec.start_hour < 24:
+                raise ValidationError("L'heure de début est invalide.")
+
+            if rec.duration <= 0 or rec.start_hour + rec.duration > 24:
+                raise ValidationError("La durée de l'examen est invalide.")
+
+            # Calculer l'heure de fin
+            end_hour = rec.start_hour + rec.duration
+
+            # Rechercher un autre examen dans la même salle
+            conflicts = self.sudo().search([
+                ('id', '!=', rec.id),
+                ('date', '=', rec.date),
+                ('room', '=ilike', rec.room.strip()),
+                ('start_hour', '<', end_hour),
+                ('start_hour', '>', -1),
+            ])
+
+            for exam in conflicts:
+                exam_end = exam.start_hour + exam.duration
+
+                if exam_end > rec.start_hour:
+                    raise ValidationError(
+                        "Conflit de salle ! La salle %s est déjà réservée "
+                        "pour l'examen '%s' le %s, de %.2f à %.2f."
+                        % (
+                            rec.room,
+                            exam.name,
+                            exam.date,
+                            exam.start_hour,
+                            exam_end
+                        )
+                    )
     @api.constrains('date')
     def _check_exam_date(self):
         today = fields.Date.context_today(self)
