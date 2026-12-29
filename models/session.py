@@ -25,7 +25,15 @@ class SchoolSession(models.Model):
     def _compute_display_name(self):
         for rec in self:
             rec.display_name = '%s - %s' % (rec.module_id.name, rec.date)
-
+            
+    @api.constrains('date')
+    def _check_session_date(self):
+        today = fields.Date.context_today(self)
+        for session in self:
+            if session.date <= today:
+                raise ValidationError(
+                    "La date de la séance doit être postérieure à aujourd'hui."
+                )
     @api.constrains('date', 'start_hour', 'end_hour', 'room', 'assignment_id')
     def _check_conflicts(self):
         for rec in self:

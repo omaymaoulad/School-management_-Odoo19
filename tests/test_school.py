@@ -1,7 +1,7 @@
 from datetime import date, timedelta
 
-from odoo import Command
-from odoo.exceptions import AccessError, UserError
+from odoo import Command, fields
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
 
 
@@ -12,6 +12,7 @@ class TestSchool(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         env = cls.env
+        cls.today = fields.Date.context_today(env['school.academic.year'])
         group = 'school_management.group_school_'
         cls.admin = new_test_user(env, login='t_admin', groups=group + 'admin')
         cls.secretary = new_test_user(env, login='t_sec', groups=group + 'secretary')
@@ -21,7 +22,10 @@ class TestSchool(TransactionCase):
         cls.other_student = new_test_user(env, login='t_etu2', groups=group + 'student')
 
         cls.year = env['school.academic.year'].create({
-            'name': 'TEST-YEAR', 'date_start': '2030-09-01', 'date_end': '2031-07-01'})
+                'name': 'TEST-YEAR',
+                'date_start': cls.today + timedelta(days=1),
+                'date_end': cls.today + timedelta(days=365),
+        })
         dep = env['school.department'].create({'name': 'Info T', 'code': 'TINF'})
         prog = env['school.program'].create({'name': 'GI T', 'code': 'TGI', 'department_id': dep.id})
         level = env['school.level'].create({'name': 'L1 T'})
@@ -51,7 +55,7 @@ class TestSchool(TransactionCase):
     def _session(self, day, status='absent'):
         session = self.env['school.session'].create({
             'assignment_id': self.assignment.id,
-            'date': date(2030, 10, 1) + timedelta(days=day), 'room': 'B12'})
+            'date': self.today + timedelta(days=day + 1), 'room': 'B12'})
         session = session.with_user(self.teacher_user)
         session.action_load_students()
         line = session.attendance_ids.filtered(lambda a: a.student_id == self.student)
@@ -121,7 +125,7 @@ class TestSchool(TransactionCase):
         exam = self.env['school.exam'].with_user(self.teacher_user).create({
             'name': 'Examen %s' % index, 'assignment_id': self.assignment.id,
             'assessment_id': self.module.assessment_ids[index].id,
-            'date': '2031-01-1%s' % index, 'room': 'B12'})
+            'date': self.today + timedelta(days=10 + index), 'room': 'B12'})
         exam.action_schedule_submit()
         exam.with_user(self.admin).action_schedule_approve()
         exam.action_load_students()
@@ -156,7 +160,7 @@ class TestSchool(TransactionCase):
         other = self.env['school.exam'].with_user(self.teacher_user).create({
             'name': 'Autre', 'assignment_id': self.assignment.id,
             'assessment_id': self.module.assessment_ids[1].id,
-            'date': '2031-01-10', 'room': 'B12'})
+            'date': self.today + timedelta(days=10), 'room': 'B12'})
         with self.assertRaises(UserError):
             other.action_schedule_submit()
 
@@ -166,3 +170,54 @@ class TestSchool(TransactionCase):
             view = 'school_management.view_dashboard_' + role
             with Form(self.env['school.dashboard'].with_user(user), view=view) as dashboard:
                 self.assertGreaterEqual(dashboard.notifications, 0)
+
+    def test_academic_year_rejects_past_and_today(self):
+        for index, invalid_date in enumerate((self.today - timedelta(days=1),self.today,)):
+            with self.assertRaises(ValidationError):
+                self.env['school.academic.year'].create({
+                'name': 'INVALID-START-%s' % index,
+                'date_start': invalid_date,
+                'date_end': self.today + timedelta(days=365),
+                })
+
+            with self.assertRaises(ValidationError):
+                self.env['school.academic.year'].create({
+                'name': 'INVALID-END-%s' % index,
+                'date_start': self.today + timedelta(days=1),
+                'date_end': invalid_date,
+            })
+    def test_exam_period_rejects_past_and_today(self):
+        for index, invalid_date in enumerate((self.today - timedelta(days=1),self.today,)):
+            with self.assertRaises(ValidationError):
+                self.env['school.exam.period'].create({
+                    'name': 'INVALID-START-%s' % index,
+                    'year_id': self.year.id,
+                    'date_start': invalid_date,
+                    'date_end': self.today + timedelta(days=30),
+                })
+
+            with self.assertRaises(ValidationError):
+                self.env['school.exam.period'].create({
+                    'name': 'INVALID-END-%s' % index,
+                    'year_id': self.year.id,
+                    'date_start': self.today + timedelta(days=1),
+                    'date_end': invalid_date,
+                })
+    def test_exam_rejects_past_and_today(self):
+        for index, invalid_date in enumerate((self.today - timedelta(days=1),self.today,)):
+            with self.assertRaises(ValidationError):
+                self.env['school.exam'].with_user(self.teacher_user).create({
+                    'name': 'INVALID-EXAM-%s' % index,
+                    'assignment_id': self.assignment.id,
+                    'assessment_id': self.module.assessment_ids[index].id,
+                    'date': invalid_date,
+                    'room': 'B12',
+                })
+    def test_session_rejects_past_and_today(self):
+        for invalid_date in (self.today - timedelta(days=1),self.today,):
+            with self.assertRaises(ValidationError):
+                self.env['school.session'].create({
+                    'assignment_id': self.assignment.id,
+                    'date': invalid_date,
+                    'room': 'B12',
+                })

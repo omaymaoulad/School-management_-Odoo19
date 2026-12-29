@@ -14,10 +14,21 @@ class SchoolAcademicYear(models.Model):
 
     @api.constrains('date_start', 'date_end')
     def _check_dates(self):
+        today = fields.Date.context_today(self)
         for year in self:
-            if year.date_end <= year.date_start:
-                raise ValidationError("La date de fin doit être après la date de début.")
+            if year.date_start <= today:
+                raise ValidationError(
+                "La date de début doit être postérieure à aujourd'hui."
+                )
 
+            if year.date_end <= today:
+                raise ValidationError(
+                    "La date de fin doit être postérieure à aujourd'hui."
+                )
+            if year.date_end <= year.date_start:
+                raise ValidationError(
+                    "La date de fin doit être après la date de début."
+                )
     @api.constrains('is_current')
     def _check_single_current(self):
         if self.search_count([('is_current', '=', True)]) > 1:

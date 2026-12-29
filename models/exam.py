@@ -20,6 +20,23 @@ class SchoolExamPeriod(models.Model):
     date_start = fields.Date('Début', required=True)
     date_end = fields.Date('Fin', required=True)
 
+    @api.constrains('date_start', 'date_end')
+    def _check_period_dates(self):
+        today = fields.Date.context_today(self)
+        for period in self:
+            if period.date_start <= today:
+                raise ValidationError(
+                    "La date de début de la période doit être postérieure à aujourd'hui."
+                )
+            if period.date_end <= today:
+                raise ValidationError(
+                    "La date de fin de la période doit être postérieure à aujourd'hui."
+                )
+            if period.date_end <= period.date_start:
+                raise ValidationError(
+                    "La date de fin doit être après la date de début."
+                )
+
 
 class SchoolExam(models.Model):
     _name = 'school.exam'
@@ -88,6 +105,14 @@ class SchoolExam(models.Model):
             if not rec.period_id.date_start <= rec.date <= rec.period_id.date_end:
                 raise ValidationError("La date doit être dans la période d'examens.")
 
+    @api.constrains('date')
+    def _check_exam_date(self):
+        today = fields.Date.context_today(self)
+        for exam in self:
+            if exam.date <= today:
+                raise ValidationError(
+                    "La date de l'examen doit être postérieure à aujourd'hui."
+                )
     # ---------- Détection des conflits ----------
 
     def _find_conflicts(self, states):
